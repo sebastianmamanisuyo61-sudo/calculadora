@@ -1,0 +1,45 @@
+import tkinter as tk
+from tkinter import messagebox
+
+# 1. Definimos la función de validación
+def validar_login():
+    usuario = entry_user.get()
+    password = entry_pass.get()
+    
+    # Simulación de base de datos
+    if usuario == "admin" and password == "1234":
+        messagebox.showinfo("Acceso", "¡Bienvenido al Sistema Khipu!")
+    else:
+        messagebox.showerror("Error", "Credenciales Incorrectas")
+
+# 2. Configuración de la Ventana Principal
+ventana = tk.Tk()
+ventana.title("Acceso al Sistema")
+ventana.geometry("300x250")
+ventana.resizable(False, False) # No permitir cambiar tamaño
+ventana.config(bg="#f0f0f0")
+
+# 3. Widgets (Elementos visuales)
+# Usamos 'pady' para dar aire verticalmente
+
+# Título
+lbl_titulo = tk.Label(ventana, text="Iniciar Sesión", font=("Arial", 14, "bold"), bg="#f0f0f0")
+lbl_titulo.pack(pady=10)
+
+# Usuario
+tk.Label(ventana, text="Usuario:", bg="#f0f0f0").pack()
+entry_user = tk.Entry(ventana, justify="center")
+entry_user.pack(pady=5)
+
+# Contraseña (show="*" oculta los caracteres)
+tk.Label(ventana, text="Contraseña:", bg="#f0f0f0").pack()
+entry_pass = tk.Entry(ventana, show="*", justify="center")
+entry_pass.pack(pady=5)
+
+# Botón
+btn_login = tk.Button(ventana, text="Ingresar", command=validar_login, 
+                      bg="#007acc", fg="white", width=15)
+btn_login.pack(pady=20)
+
+# 4. Loop Principal
+ventana.mainloop()
